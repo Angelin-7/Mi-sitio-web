@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Mi Sitio Web Personal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #2d3748;
+    }
+
+    /* Limita el ancho máximo y centra todo el contenido en la pantalla */
+    .contenedor-principal { max-width: 920px; margin: 0 auto; }
+
+    /* Centra el texto del encabezado */
+    header { text-align: center; margin-bottom: 35px; }
+
+    
+    .institucion {
+      font-size: 12.8px;
+      letter-spacing: 3px;
+      color: #1d1b20;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px; /* Separación con el título */
+    }
+
+    /* Título principal*/
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(45deg, #c026d3, #9333ea);
+      -webkit-background-clip: text; /* Recorta el degradado a la forma del texto */
+      -webkit-text-fill-color: transparent; /* Hace el texto transparente para ver el degradado */
+      font-size: 48px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* Contenedor del menú con efecto de cristal flotante  */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03); /* Sombra suave para flotar */
+      margin-bottom: 35px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /*Botón del menú */
+    nav a {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 14px 10px;
+      color: #6b21a8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.6px;
+      letter-spacing: 0.5px;
+      border-radius: 12px;
+      transition: all 0.3s ease; /* Animación suave para el hover */
+    }
+
+    /* Efecto al pasar el ratón */
+    nav a:hover, nav a.activo {
+      background-color: #f3e8ff;
+      color: #581c87;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3); /* Sombra morada brillante */
+    }
+
+    /* Contenedor principal que agrupa las tarjetas de las mascotas */
+    main { display: flex; flex-direction: column; gap: 25px; }
+
+    /* Caja de */
+    .caja {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      border-left: 6px solid #c026d3; /* Línea decorativa izquierda */
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Diseño responsive: cambia a 2 columnas en pantallas grandes */
+    @media (min-width: 600px) {
+      .caja { flex-direction: row; align-items: flex-start; }
+    }
+
+    /* Etiqueta pequeña superior */
+    .badge {
+      background: #f3e8ff;
+      color: #7e22ce;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Nombre de la mascota */
+    .caja h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #6b21a8;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    /* Columna contenedora de la información del texto */
+    .contenido-mascota { flex: 1; }
+
+    /* Foto de la mascota */
+    .caja img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover; /* Evita que la foto se deforme */
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+      align-self: center;
+    }
+
+    
+    .caja p { line-height: 1.7; color: #4a5568; font-size: 1rem; }
+
+    /* Agrupador de las etiquetas rosadas */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    /* Etiqueta características de la mascota */
+    .tag {
+      background: #fce7f3;
+      color: #9d174d;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* Contenedor centrado para los botones inferiores */
+    .navegacion { text-align: center; margin-top: 15px; }
+
+    /* Estilo del botón secundario */
+    .btn-soft-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #d8b4fe;
+      color: #6b21a8;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Efecto hover para los botones inferiores */
+    .btn-soft-outline:hover {
+      background: #d8b4fe;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(216, 180, 254, 0.4);
+    }
+
+    
+    footer { text-align: center; margin-top: 35px; color: #718096; font-size: 0.85rem; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    <header>
+      <p class="institucion">Universidad Técnica de Cotopaxi</p>
+      <h1>MIS MASCOTAS</h1>
+    </header>
+
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="mi_historia.html">MI HISTORIA</a>
+      <a href="mis_hobbies.html">MIS HOBBIES</a>
+      <a href="mis_mascotas.html" class="activo">MIS MASCOTAS</a>
+      <a href="destinos_soñados.html">DESTINOS SOÑADOS</a>
+    </nav>
+
+    <main>
+      <div class="caja">
+        <img src="Nala.jpeg" alt="Nala">
+        <div class="contenido-mascota">
+          <span class="badge">La Protectora</span>
+          <h2>Nala</h2>
+          <div class="tags">
+            <span class="tag">🐾 Pastor Alemán</span>
+            <span class="tag">🎂 2 Años</span>
+            <span class="tag">🎾 Juguetona</span>
+          </div>
+          <p>Tiene dos años y es una pastor alemán muy juguetona. Su juego favorito es perseguir la pelota cada vez que se la lanzo. Al inicio no sabía ladrar, pero al año aprendió. Aunque a veces impone respeto por su tamaño y puede ser algo brusca al jugar, en el fondo es súper cariñosa. Todavía no ha tenido cachorros, pero ha criado y cuidado a las dos perritas y a la gatita como si fuera su propia mamá.</p>
+        </div>
+      </div>
+
+      <div class="caja">
+        <img src="perla.jpeg" alt="Perla">
+        <div class="contenido-mascota">
+          <span class="badge">La Consentida</span>
+          <h2>Perla</h2>
+          <div class="tags">
+            <span class="tag">💖 Celosa</span>
+            <span class="tag">📢 Guardiana</span>
+            <span class="tag">✨ Alegre</span>
+          </div>
+          <p>Perla es muy consentida y celosa; si ve que estamos acariciando a sus hermanas, inmediatamente llega a reclamar su parte de amor. Es una perrita súper perceptiva, siempre atenta a todo lo que pasa en la casa y la primera en salir a ladrar si escucha algo. Con todas sus ocurrencias le da muchísima alegría a la familia.</p>
+        </div>
+      </div>
+
+      <div class="caja">
+        <img src="Duquesa.jpeg" alt="Duquesa">
+        <div class="contenido-mascota">
+          <span class="badge">La Bebé de la Casa</span>
+          <h2>Duquesa</h2>
+          <div class="tags">
+            <span class="tag">🧸 5 Meses</span>
+            <span class="tag">😴 Dormilona</span>
+            <span class="tag">💕 Compañera</span>
+          </div>
+          <p>Con solo cinco meses, es la bebé de la casa. Tiene su carácter y a veces es medio enojona, pero le encanta jugar con su peluche y dormir cómodamente en medio de las dos perras más grandes. Es alegre, le encantan los mimos y siempre me acompaña cuando estoy descansando o haciendo mis tareas.</p>
+        </div>
+      </div>
+
+      <div class="caja">
+        <img src="Morita.jpeg" alt="Morita">
+        <div class="contenido-mascota">
+          <span class="badge">La Reina de la Casa</span>
+          <h2>Morita</h2>
+          <div class="tags">
+            <span class="tag">🐱 Gata Cálico</span>
+            <span class="tag">🎂 1 Año</span>
+            <span class="tag">🐥 Curiosa</span>
+          </div>
+          <p>Es una gatita cálico de un año. Es súper mimada y peculiar, ¡hasta parece que supiera decir «mamá»! Es un poco arisca con los desconocidos y prefiere esconderse si hay visitas. Ya está esterilizada y su pasatiempo favorito es ir a molestar a los pollitos de mi mamá. Aunque es independiente, cuando busca cariño es la más tierna y siempre encuentra el rincón más cómodo para dormir.</p>
+        </div>
+      </div>
+
+      <div class="navegacion">
+        <a href="mis_hobbies.html" class="btn-soft-outline">Mis Hobbies</a>
+        <a href="destinos_soñados.html" class="btn-soft-outline">Destinos Soñados</a>
+      </div>
+    </main>
+
+    <footer>
+      <p>© SITIO WEB PERSONAL • Meliss</p>
+    </footer>
+  </div>
+</body>
+</html>

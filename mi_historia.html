@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Mi Sitio Web Personal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #2d3748;
+    }
+
+     /* Limita el ancho máximo y centra todo el contenido en la pantalla */
+    .contenedor-principal { max-width: 920px; margin: 0 auto; }
+
+    /* Centra el texto del encabezado */
+    header { text-align: center; margin-bottom: 35px; }
+
+    .institucion {
+      font-size: 12.8px;
+      letter-spacing: 3px;
+      color: #100f10;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px; /*Crea un separación entre la barra y el contenido*/
+    }
+    /*Titulo*/
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(45deg, #c026d3, #9333ea);
+      -webkit-background-clip: text; /*Aquí lo recorto con la forma de la letra.*/
+      -webkit-text-fill-color: transparent;/*Y aquí hago transparente el texto para que se note el efecto.*/
+      font-size: 48px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    /*Barra de menú*/
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);/*Sombra por debajo para que la barra parezaca flotar*/
+      margin-bottom: 35px;
+      padding: 6px;
+    
+    }
+    /*Controla el aspecto de cada enlace o botón individual dentro del menú*/
+
+    nav a {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 14px 10px;
+      color: #6b21a8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.6px;
+      letter-spacing: 0.5px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.activo {
+      background-color: #f3e8ff;
+      color: #581c87;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.12);
+    }
+
+    main {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 45px 40px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .columna-arriba {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .columna-arriba {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    /* Imagen*/
+    .columna-arriba img {
+      width: 100%;
+      max-width: 300px;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.15);
+      border: 4px solid #ffffff;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .columna-arriba img:hover {
+      transform: scale(1.02);
+    }
+
+    p { font-size: 1.05rem; line-height: 1.8; color: #4a5568; }
+
+    .botones { text-align: center; margin-top: 15px; }
+
+    .btn-soft-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #d8b4fe;
+      color: #6b21a8;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .btn-soft-outline:hover {
+      background: #d8b4fe;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(216, 180, 254, 0.4);
+    }
+
+    footer { text-align: center; margin-top: 35px; color: #718096; font-size: 0.85rem; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    <header>
+      <p class="institucion">Universidad Técnica de Cotopaxi</p>
+      <h1>MI HISTORIA</h1>
+    </header>
+
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="mi_historia.html" class="activo">MI HISTORIA</a>
+      <a href="mis_hobbies.html">MIS HOBBIES</a>
+      <a href="mis_mascotas.html">MIS MASCOTAS</a>
+      <a href="destinos_soñados.html">DESTINOS SOÑADOS</a>
+    </nav>
+
+    <main>
+      <div class="columna-arriba">
+        <img src="yo.jpg" alt="Foto personal">
+        <p>Nací en la provincia de Loja, en el encantador cantón Catamayo, tierra conocida como "El eterno sol". Cuando tenía un año y medio de vida, el destino llevó a mi familia a mudarse a la ciudad de Latacunga, lugar donde comenzaron mis primeros pasos en el ámbito académico; a la edad de cuatro años y tres meses ingresé directamente a primero de básica, para luego cursar allí primero, segundo y cuarto grado en la Unidad Educativa "Otto Arosemena Gómez". Mi trayectoria escolar continuó marcada por el cambio y la adaptación, ya que regresé por un tiempo a mi querida tierra natal, Catamayo, donde estudié el tercer grado en la Unidad Educativa "San Juan Bautista", después la vida nos condujo hacia la ciudad de Riobamba, donde completé una etapa muy importante al cursar desde quinto hasta noveno año de educación básica.</p>
+      </div>
+
+      <p>Años más tarde, los caminos volvieron a traerme de regreso a Latacunga. Haber crecido entre distintas ciudades me enseñó a ser una persona adaptable, fuerte ante los cambios y siempre dispuesta a aprender y salir adelante en cualquier entorno para construir mi presente y mi futuro. Guardo con mucho cariño los recuerdos de cada etapa de mi vida, ya que en el camino conocí a personas maravillosas, formé amistades verdaderas que hoy en día valoro muchísimo y conté con profesores que dejaron una huella imborrable en mi camino.</p>
+
+      <div class="botones">
+        <a href="index.html" class="btn-soft-outline"> Menú Principal</a>
+        <a href="mis_hobbies.html" class="btn-soft-outline">Mis Hobbies </a>
+      </div>
+    </main>
+
+    <footer>
+      <p>© SITIO WEB PERSONAL • Meliss</p>
+    </footer>
+  </div>
+</body>
+</html>

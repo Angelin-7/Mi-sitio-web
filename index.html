@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Mi Sitio Web Personal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #2d3748;
+    }
+
+    .contenedor-principal { max-width: 920px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 35px; }
+
+    .institucion {
+      font-size: 12.8px;
+      letter-spacing: 3px;
+      color: #312c39;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Titulo */
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(45deg, #c026d3, #9333ea);
+      -webkit-background-clip: text; /* Aquí lo recorto con la forma de la letra. */
+      -webkit-text-fill-color: transparent; /* Y aquí hago transparente el texto. */
+      font-size: 48px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* Barra de menú */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03); /* Sombra por debajo para la barra */
+      margin-bottom: 35px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.6); /* Borde restaurado para dar contraste */
+    }
+
+    /* Controla el aspecto de cada enlace o botón individual dentro del menú */
+    nav a {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 14px 10px;
+      color: #6b21a8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.6px;
+      letter-spacing: 0.5px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    /* Comportamiento interactivo de los botones del menú y botón activo */
+    nav a:hover, nav a.activo {
+      background-color: #f3e8ff;
+      color: #581c87;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3); /* Sombra morada bien visible */
+    }
+
+    main {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 45px 40px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    @media (min-width: 768px) {
+      main { grid-template-columns: 1.8fr 1.2fr; align-items: center; }
+    }
+
+    .contenido-texto { display: flex; flex-direction: column; gap: 18px; }
+
+    /* Subtitulo */
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #6b21a8;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p { font-size: 1.05rem; line-height: 1.8; color: #4a5568; }
+
+    .highlight-pink { background: rgba(252, 231, 243, 0.8); padding: 2px 6px; border-radius: 4px; color: #9d174d; font-weight: 500; }
+    .highlight-purple { background: rgba(243, 232, 255, 0.8); padding: 2px 6px; border-radius: 4px; color: #6b21a8; font-weight: 500; }
+    .highlight-blue { background: rgba(224, 242, 254, 0.8); padding: 2px 6px; border-radius: 4px; color: #0369a1; font-weight: 500; }
+
+    .tarjeta-destacada {
+      background: linear-gradient(145deg, #fdf4ff, #e0f2fe);
+      border-radius: 20px;
+      padding: 30px;
+      
+      
+    }
+
+    .tarjeta-destacada h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: #7e22ce; margin-bottom: 12px; }
+    .decoracion-icono { font-size: 2rem; margin-bottom: 10px; display: inline-block; }
+
+    footer { text-align: center; margin-top: 35px; color: #718096; font-size: 0.85rem; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    <header>
+      <p class="institucion">Universidad Técnica de Cotopaxi</p>
+      <h1>MI SITIO WEB PERSONAL</h1>
+    </header>
+
+    <nav>
+      <a href="index.html" class="activo">INICIO</a>
+      <a href="mi_historia.html">MI HISTORIA</a>
+      <a href="mis_hobbies.html">MIS HOBBIES</a>
+      <a href="mis_mascotas.html">MIS MASCOTAS</a>
+      <a href="destinos_soñados.html">DESTINOS SOÑADOS</a>
+    </nav>
+
+    <main>
+      <div class="contenido-texto">
+        <h2>Hola sean Bienvenidos✨</h2>
+        <p>Mi nombre es Melany Basantes o como más me conocen Angy, tengo 19 años, mi signo zodiacal es Aries, tengo tres colores favoritos que son el <span class="highlight-pink">rosado</span>, el <span class="highlight-purple">lila</span> y el <span class="highlight-blue">celeste</span>; siento que entre los tres armonizan a la perfección y reflejan mucho de mi estilo.</p>
+        <p>Estudio en la Universidad Técnica de Cotopaxi, sigo la carrera de Ingeniería en Software, desde que estaba en la escuela sentía un interés hacia la computación, en el colegio me gradué en Informática.</p>
+      </div>
+
+      <div class="tarjeta-destacada">
+        <img src="melis.jpeg" alt="Foto personal" width="300">
+      </div>
+    </main>
+
+    <footer>
+      <p>© SITIO WEB PERSONAL • Meliss</p>
+    </footer>
+  </div>
+</body>
+</html>

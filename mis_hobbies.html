@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Mi Sitio Web Personal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #2d3748;
+    }
+    
+    /* Limita el ancho máximo y centra todo el contenido en la pantalla */
+    .contenedor-principal { max-width: 920px; margin: 0 auto; }
+
+    /* Centra el texto del encabezado */
+    header { text-align: center; margin-bottom: 35px; }
+
+  
+    .institucion {
+      font-size: 12.8px;
+      letter-spacing: 3px;
+      color: #1f1e20;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px; /*Crea un separación entre la barra y el contenido*/
+    }
+    
+    /*Titulo*/
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(45deg, #c026d3, #9333ea);
+      -webkit-background-clip: text; /*Aquí lo recorto con la forma de la letra.*/
+      -webkit-text-fill-color: transparent;/*Y aquí hago transparente el texto para que se note el efecto.*/
+      font-size: 48px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    
+    /*Barra de menú*/
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px); /* Efecto de cristal esmerilado */
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);/*Sombra por debajo para que la barra parezaca flotar*/
+      margin-bottom: 35px;
+      padding: 6px;
+    }
+    
+    /*Controla el aspecto de cada enlace o botón individual dentro del menú*/
+    nav a {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 14px 10px;
+      color: #6b21a8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.6px;
+      letter-spacing: 0.5px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    /* Organiza las tarjetas en una columna con espacio entre ellas */
+    main { display: flex; flex-direction: column; gap: 25px; }
+
+    /* Cajas y borde izquierdo morado */
+    .caja {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      border-left: 6px solid #a855f7;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    /* En pantallas grandes coloca la imagen al lado del texto */
+    @media (min-width: 600px) {
+      .caja { flex-direction: row; align-items: center; }
+    }
+
+    /* Estilo de los títulos dentro de cada caja */
+    .caja h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #6b21a8;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    /* Ocupa el espacio disponible dentro de la caja */
+    .contenido-hobby { flex: 1; }
+
+    /* Imagenes*/
+    .caja img {
+      width: 100%;
+      max-width: 200px;
+      height: 160px;
+      object-fit: cover; /* Recorta la imagen sin deformarla */
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Párrafo descriptivo */
+    .caja p { line-height: 1.7; color: #4a5568; font-size: 1.05rem; }
+
+    /* Contenedor flexible para alinear las etiquetas */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    /* Etiquetas azules */
+    .tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Centra la sección de botones inferiores */
+    .navegacion { text-align: center; margin-top: 15px; }
+
+    /* Botones */
+    .btn-soft-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #d8b4fe;
+      color: #6b21a8;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Cambia el color del botón al pasar el mouse por encima */
+    .btn-soft-outline:hover {
+      background: #d8b4fe;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(216, 180, 254, 0.4);
+    }
+
+    footer { text-align: center; margin-top: 35px; color: #718096; font-size: 0.85rem; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    
+    <header>
+      <p class="institucion">Universidad Técnica de Cotopaxi</p>
+      <h1>MIS HOBBIES</h1>
+    </header>
+
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="mi_historia.html">MI HISTORIA</a>
+      <a href="mis_hobbies.html" class="activo">MIS HOBBIES</a>
+      <a href="mis_mascotas.html">MIS MASCOTAS</a>
+      <a href="destinos_soñados.html">DESTINOS SOÑADOS</a>
+    </nav>
+
+    <main>
+      <div class="caja music">
+        <img src="music.jpg" alt="Música">
+        <div class="contenido-hobby">
+          <h2>🎵 Música</h2>
+          <div class="tags">
+            <span class="tag">Salsa & Bachata</span>
+            <span class="tag">Pop & Baladas</span>
+            <span class="tag">Reguetón</span>
+          </div>
+          <p>Me gusta escuchar todo tipo de música y géneros; no me limito a un solo estilo y muchas veces lo que escucho depende de mi estado de ánimo. Disfruto mucho una buena salsa, una bachata, las baladas románticas o el pop, así como también algo de reguetón o música en inglés. Lo único que realmente no suelo escuchar es chicha o música de rocola. Además, me encanta hacer mis actividades diarias con música de fondo, ya que siento que así todo se vuelve mucho más entretenido.</p>
+        </div>
+      </div>
+
+      <div class="caja peli">
+        <img src="pelii.png" alt="Películas">
+        <div class="contenido-hobby">
+          <h2>🍿 Películas & Cine</h2>
+          <div class="tags">
+            <span class="tag">Terror & Adrenalina</span>
+            <span class="tag">Acción & C. Ficción</span>
+            <span class="tag">Romance & Comedia</span>
+          </div>
+          <p>En cuanto al cine, soy de las que disfrutan una buena variedad de historias según el momento. Me encantan las películas de terror para sentir esa adrenalina, pero también me atraen la acción y la ciencia ficción por sus efectos y tramas llenas de emoción. Por otro lado, también disfruto de una buena película de romance o una comedia para relajarme, reírme un rato y pasar la tarde de la manera más amena.</p>
+        </div>
+      </div>
+
+      <div class="navegacion">
+        <a href="mi_historia.html" class="btn-soft-outline"> Mi Historia</a>
+        <a href="mis_mascotas.html" class="btn-soft-outline">Mis Mascotas </a>
+      </div>
+    </main>
+
+    <footer>
+      <p>© SITIO WEB PERSONAL • Meliss</p>
+    </footer>
+  </div>
+</body>
+</html>

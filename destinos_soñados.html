@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinos Soñados | Sitio Personal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #2d3748;
+    }
+
+    /* Limita el ancho máximo y centra todo el contenido en la pantalla */
+    .contenedor-principal { max-width: 920px; margin: 0 auto; }
+
+    /* Centra el texto del encabezado */
+    header { text-align: center; margin-bottom: 35px; }
+
+    
+    .institucion {
+      font-size: 12,8 px;
+      letter-spacing: 3px;
+      color: #161517;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Título principal*/
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      background: linear-gradient(45deg, #c026d3, #9333ea);
+      -webkit-background-clip: text; /* Recorta el degradado a la forma del texto */
+      -webkit-text-fill-color: transparent; /* Texto transparente para ver el degradado */
+      font-size: 48 px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    /* Menú de navegación flotante con efecto cristal */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      margin-bottom: 35px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Formato individual de cada enlace del menú */
+    nav a {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 14px 10px;
+      color: #6b21a8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      border-radius: 12px;
+      transition: all 0.3s ease; /* Animación suave para el hover */
+    }
+
+    /* Efecto al pasar el ratón y pestaña activa seleccionada */
+    nav a:hover, nav a.activo {
+      background-color: #f3e8ff;
+      color: #581c87;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3); /* Sombra morada brillante */
+    }
+
+    /* Estructura vertical para apilar las tarjetas de destinos */
+    main { display: flex; flex-direction: column; gap: 25px; }
+
+    /* Tarjetas de cada destino con borde lateral azul */
+    .caja {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      border-left: 6px solid #0284c7; /* Detalle de color azul celeste */
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Cambio a 2 columnas horizontales en pantallas medianas/grandes */
+    @media (min-width: 600px) {
+      .caja { flex-direction: row; align-items: flex-start; }
+    }
+
+    /* Títulos de los destinos turísticos */
+    .caja h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #0369a1;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+  
+    .contenido-destino { flex: 1; }
+
+    /* Imágenes */
+    .caja img {
+      width: 100%;
+      max-width: 200px;
+      height: 180px;
+      object-fit: cover; /* Recorta la imagen para que no se deforme */
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+      align-self: center;
+    }
+
+    /* Párrafos descriptivos de cada destino */
+    .caja p { line-height: 1.7; color: #4a5568; font-size: 1.05rem; margin-bottom: 12px; }
+
+    ul { padding-left: 20px; color: #4a5568; line-height: 1.7; }
+    li { margin-bottom: 8px; }
+
+    /* Contenedor para el botón de navegación inferior */
+    .navegacion { text-align: center; margin-top: 15px; }
+
+    /* Estilo del botón secundario */
+    .btn-soft-outline {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #d8b4fe;
+      color: #6b21a8;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Efecto interactivo al pasar el ratón sobre el botón inferior */
+    .btn-soft-outline:hover {
+      background: #d8b4fe;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(216, 180, 254, 0.4);
+    }
+
+  
+    footer { text-align: center; margin-top: 35px; color: #718096; font-size: 0.85rem; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="contenedor-principal">
+    <header>
+      <p class="institucion">Universidad Técnica de Cotopaxi</p>
+      <h1>DESTINOS SOÑADOS</h1>
+    </header>
+
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="mi_historia.html">MI HISTORIA</a>
+      <a href="mis_hobbies.html">MIS HOBBIES</a>
+      <a href="mis_mascotas.html">MIS MASCOTAS</a>
+      <a href="destinos_soñados.html" class="activo">DESTINOS SOÑADOS</a>
+    </nav>
+
+    <main>
+      <div class="caja">
+        <img src="paris.jpg" alt="Torre Eiffel">
+        <div class="contenido-destino">
+          <h2>🗼 París, Francia</h2>
+          <p>París es una ciudad fascinante y uno de mis grandes destinos soñados. Aquí te comparto algunas de las razones por las cuales me encantaría conocerla:</p>
+          <ul>
+            <li><b>Su icónica arquitectura y monumentos:</b> Poder ver de cerca la Torre Eiffel iluminada por la noche, recorrer el Museo del Louvre y admirar la arquitectura de la Catedral de Notre Dame.</li>
+            <li><b>Su gastronomía y repostería:</b> Disfrutar de un auténtico croissant francés o macaron en sus pintorescas cafeterías.</li>
+            <li><b>Su ambiente romántico y cultural:</b> Caminar a orillas del río Sena.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="caja">
+        <img src="aurora.jpg" alt="Aurora Boreal en Noruega">
+        <div class="contenido-destino">
+          <h2>🌌 Auroras Boreales en Noruega</h2>
+          <p>Ver las auroras boreales es una de las experiencias más mágicas que me encantaría vivir en el norte de Noruega:</p>
+          <ul>
+            <li><b>Un espectáculo de luces naturales:</b> Observar los destellos verdes y violetas danzando en el cielo nocturno del Ártico.</li>
+            <li><b>Paisajes invernales increíbles:</b> Disfrutar de los majestuosos fiordos noruegos cubiertos de nieve y sus pueblos tradicionales.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="caja">
+        <img src="mar.jpg" alt="Mar de las Estrellas en Maldivas">
+        <div class="contenido-destino">
+          <h2>🌊 Mar de las Estrellas en Maldivas</h2>
+          <p>Un fenómeno deslumbrante donde la orilla del mar se ilumina con destellos azules bioluminiscentes en la noche:</p>
+          <ul>
+            <li><b>Bioluminiscencia marina:</b> Ver cómo las olas brillan como un cielo estrellado al tocar la arena en la isla Vaadhoo.</li>
+            <li><b>Un paraíso tropical:</b> Disfrutar de sus playas de agua cristalina, arena blanca y la paz única que transmiten sus paisajes inolvidables.</li>
+            <li><b>Experiencia de descanso y ensueño:</b> Caminar por la orilla nocturna bajo un cielo despejado, creando una atmósfera mágica e irrepetible.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="navegacion">
+        <a href="index.html" class="btn-soft-outline">Menú Principal</a>
+      </div>
+    </main>
+
+    <footer>
+      <p>© SITIO WEB PERSONAL • Meliss</p>
+    </footer>
+  </div>
+</body>
+</html>
